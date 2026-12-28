@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.preview/
+.npm-cache/
+.env
+.env.*
+!.env.example
+public/media/
+.ssg/
