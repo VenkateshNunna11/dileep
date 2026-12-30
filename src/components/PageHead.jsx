@@ -1,3 +1,5 @@
+import { germanPhoneNumber } from "../pages";
+
 const configured = import.meta.env.VITE_SITE_URL;
 export const site = configured
   ? new URL(import.meta.env.BASE_URL, configured)
@@ -10,7 +12,7 @@ const company = {
   url: absolute(""),
   logo: absolute("media/logo.png"),
   email: "infoeurostepgermany@gmail.com",
-  telephone: ["+4915510866832", "+916305452339"],
+  telephone: [germanPhoneNumber, "+916305452339"],
   sameAs: ["https://www.instagram.com/euro_step_germany"],
 };
 

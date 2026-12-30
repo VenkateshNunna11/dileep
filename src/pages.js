@@ -7,6 +7,8 @@ export const home = {
   description:
     "Plan your studies in Germany with EuroStep Germany. Get guidance on public university applications, APS, scholarships and student visas.",
 };
+export const germanPhone = "+49 15510866831";
+export const germanPhoneNumber = germanPhone.replaceAll(" ", "");
 export const whatsapp = (message) =>
   "https://wa.me/916305452339?text=" + encodeURIComponent(message);
 

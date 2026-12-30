@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MessageCircle, Mail, Phone } from "lucide-react";
-import { whatsapp } from "../pages";
+import { germanPhone, germanPhoneNumber, whatsapp } from "../pages";
 
 export default function ProfileReview() {
   const [degree, setDegree] = useState("Master’s");
@@ -30,10 +30,10 @@ export default function ProfileReview() {
         <div className="mt-7 flex flex-col items-start gap-4 text-sm font-semibold text-action sm:text-base">
           <a
             className="inline-flex items-center gap-3 hover:underline"
-            href="tel:+4915510866832"
+            href={"tel:" + germanPhoneNumber}
           >
             <Phone className="size-5" />
-            +49 155 10866832
+            {germanPhone}
           </a>
           <a
             className="inline-flex items-center gap-3 break-all hover:underline"

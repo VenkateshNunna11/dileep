@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ArrowUp, Mail, Phone, MessageCircle } from "lucide-react";
 import Logo from "./Logo";
-import { hrefFor, navLinks, whatsapp } from "../pages";
+import { germanPhone, germanPhoneNumber, hrefFor, navLinks, whatsapp } from "../pages";
 
 const chat = whatsapp(
   "Hello EuroStep Germany, I would like to discuss studying in Germany.",
@@ -60,10 +60,10 @@ export default function Footer({ year }) {
           <h2 className="mb-5 font-bold text-white">Contact us</h2>
           <a
             className="mb-4 flex items-center gap-2 hover:text-gold-400"
-            href="tel:+4915510866832"
+            href={"tel:" + germanPhoneNumber}
           >
             <Phone className="size-4" />
-            +49 155 10866832
+            {germanPhone}
           </a>
           <a
             className="mb-4 flex items-center gap-2 hover:text-gold-400"
