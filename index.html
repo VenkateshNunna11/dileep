@@ -5,26 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <script>
-      // Resolve the preference before CSS loads, including on pre-rendered pages.
+      // Start in light mode unless the visitor explicitly chose dark mode.
       (() => {
         const root = document.documentElement;
-        const system = matchMedia("(prefers-color-scheme: dark)");
-        let saved;
-        try {
-          saved = localStorage.getItem("eurostep-theme");
-        } catch {}
         function apply(theme) {
-          saved = theme;
-          const dark =
-            theme === "dark" || (theme !== "light" && system.matches);
+          const dark = theme === "dark";
           root.classList.toggle("dark", dark);
           root.style.colorScheme = dark ? "dark" : "light";
           document.querySelector('meta[name="theme-color"]').content = dark
             ? "#091424"
             : "#ffffff";
         }
-        apply(saved);
-        system.addEventListener("change", () => apply(saved));
+        function restoreTheme() {
+          let theme = "light";
+          try {
+            theme = localStorage.getItem("eurostep-theme");
+          } catch {}
+          apply(theme);
+        }
+        restoreTheme();
         window.addEventListener("storage", (event) => {
           if (event.key === "eurostep-theme" || event.key === null)
             apply(event.newValue);
@@ -32,10 +31,8 @@
         window.addEventListener("eurostep:theme", (event) =>
           apply(event.detail),
         );
-        window.addEventListener("pageshow", () => {
-          try {
-            apply(localStorage.getItem("eurostep-theme"));
-          } catch {}
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) restoreTheme();
         });
       })();
     </script>
