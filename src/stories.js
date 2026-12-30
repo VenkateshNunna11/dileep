@@ -23,31 +23,4 @@ export const stories = [
     experience:
       "From the beginning, Dilip Kumar guided me with patience and professionalism. He helped organize my documents and supported me whenever I had questions. I appreciated his involvement, transparency, quick responses and genuine commitment. He did not just focus on applications—he made sure I understood the process and made the right decisions for my profile.",
   },
-  {
-    scenario: true,
-    title: "Two offers",
-    subtitle: "Choosing a renewable energy program",
-    intro:
-      "Imagine you’ve built a solar dryer for your final engineering project. Now you have two university offers. Which course would give you a chance to test your next design?",
-    experience:
-      "One department has an impressive research lab, but only thesis students can use it. The other offers a design studio from the first semester. If you want to spend your first year testing how air moves through the dryer, that small detail could settle your decision.",
-  },
-  {
-    scenario: true,
-    title: "A missing subject",
-    subtitle: "Applying for data science",
-    intro:
-      "What if a master’s program asks for probability, but your transcript calls the course Quantitative Methods? You remember studying probability for weeks.",
-    experience:
-      "Imagine finding the syllabus from your year. It lists probability distributions, conditional probability and the exam topics. Now you have something specific to show the admissions team when you ask whether the course meets their requirement.",
-  },
-  {
-    scenario: true,
-    title: "Your first lab",
-    subtitle: "Exploring electronics and robotics",
-    intro:
-      "Imagine your first week in a robotics lab. You and a classmate have wired a small robot together. The wheels turn when you lift it, but it stops as soon as you set it down.",
-    experience:
-      "Would you enjoy tracing the fault with a multimeter, changing the motor controls or redesigning the gears? The part you’d choose is a useful clue when you compare electronics, computer engineering and mechanical engineering courses.",
-  },
 ];

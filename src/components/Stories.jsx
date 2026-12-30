@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   GraduationCap,
   Pause,
   Play,
@@ -14,21 +13,19 @@ const control =
   "inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-action hover:text-action";
 
 function Story({ story }) {
-  const { title, subtitle, intro, experience, scenario } = story;
-  const Icon = scenario ? BookOpen : GraduationCap;
-  const Text = scenario ? "div" : "blockquote";
+  const { title, subtitle, intro, experience } = story;
 
   return (
     <article className="grid h-full overflow-hidden rounded-3xl border border-line bg-surface md:grid-cols-[.85fr_1.65fr]">
       <div className="flex flex-col justify-center bg-consultation px-6 py-7 text-white sm:p-10 lg:p-12">
         <div className="flex items-center gap-3 text-gold-400 md:flex-col md:items-start md:gap-8">
-          <Icon
+          <GraduationCap
             aria-hidden="true"
             className="size-6 md:size-11"
             strokeWidth={1.6}
           />
           <span className="text-xs font-bold uppercase tracking-[.15em]">
-            {scenario ? "What if?" : "Student testimonial"}
+            Student testimonial
           </span>
         </div>
         <h2 className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
@@ -38,20 +35,23 @@ function Story({ story }) {
           {subtitle}
         </p>
       </div>
-      <Text className="flex flex-col justify-center gap-5 p-6 sm:p-10 lg:p-14">
+      <blockquote className="flex flex-col justify-center gap-5 p-6 sm:p-10 lg:p-14">
         <p className="font-display text-[23px] font-medium leading-snug tracking-tight text-ink sm:text-[26px] lg:text-[29px]">
           {intro}
         </p>
         <p className="text-[15px] leading-7 text-body sm:text-base sm:leading-8">
           {experience}
         </p>
-      </Text>
+      </blockquote>
     </article>
   );
 }
 
 export default function Stories() {
-  const [active, setActive] = useState(0);
+  const [{ active, previous }, setSlide] = useState({
+    active: 0,
+    previous: null,
+  });
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -61,7 +61,13 @@ export default function Stories() {
   const [hidden, setHidden] = useState(false);
   const touchStart = useRef(null);
   const playing = !paused && !hovered && !focused && !touching && !hidden;
-  const move = (step) => setActive((index) => (index + step + total) % total);
+  const show = (index) =>
+    setSlide((current) =>
+      current.active === index
+        ? current
+        : { active: index, previous: current.active },
+    );
+  const move = (step) => show((active + step + total) % total);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -97,9 +103,6 @@ export default function Stories() {
     >
       <div className="wrap">
         <div data-intro className="text-center">
-          <p className="section-label justify-center">
-            Student experiences &amp; scenarios
-          </p>
           <h1 id="stories-title" className="section-title text-balance">
             Student success stories
           </h1>
@@ -154,7 +157,7 @@ export default function Stories() {
                     className={
                       ready
                         ? "col-start-1 row-start-1 min-w-0 " +
-                          (Math.abs(offset) <= 1
+                          (index === active || index === previous
                             ? "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out"
                             : "")
                         : "w-full shrink-0 snap-start"
@@ -216,7 +219,7 @@ export default function Stories() {
                     key={story.title}
                     aria-label={"Show story " + (i + 1) + ", " + story.title}
                     aria-current={i === active ? "true" : undefined}
-                    onClick={() => setActive(i)}
+                    onClick={() => show(i)}
                     className="group grid h-11 w-9 place-items-center rounded-full"
                   >
                     <span className="h-2 w-2 rounded-full bg-muted/40 transition-all group-hover:bg-action group-aria-[current]:w-7 group-aria-[current]:bg-action" />
@@ -246,8 +249,7 @@ export default function Stories() {
                 aria-live={playing && !reduced ? "off" : "polite"}
                 aria-atomic="true"
               >
-                {active + 1} of {total}. {stories[active].title}.{" "}
-                {stories[active].scenario ? "What if?" : "Student testimonial"}
+                {active + 1} of {total}. {stories[active].title}.
               </span>
             </div>
           )}
