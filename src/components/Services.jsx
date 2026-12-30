@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+import { hrefFor } from "../pages";
 import {
   ArrowRight,
   BadgeCheck,
@@ -14,8 +16,9 @@ import {
 const services = [
   {
     Icon: UserRoundCheck,
-    cardStyle: "border-slate-200 border-t-accent-blue bg-white text-brand-900",
-    iconStyle: "bg-gold-100 text-brand-900",
+    link: ["consultation", "Request a profile review"],
+    cardStyle: "border-line border-t-accent-blue bg-surface text-ink",
+    iconStyle: "bg-gold-100 dark:bg-amber-400/15 text-ink",
     title: "Profile evaluation",
     description:
       "Detailed review of your academics, backlogs, work experience, language scores, budget, preferred field and target intake.",
@@ -27,7 +30,8 @@ const services = [
   },
   {
     Icon: Search,
-    cardStyle: "border-slate-200 border-t-accent-coral bg-white text-brand-900",
+    link: ["german-public-universities", "Compare public universities"],
+    cardStyle: "border-line border-t-accent-coral bg-surface text-ink",
     iconStyle: "bg-[#fff0ed] text-[#d84a3a]",
     title: "University shortlisting",
     description:
@@ -40,7 +44,8 @@ const services = [
   },
   {
     Icon: ClipboardCheck,
-    cardStyle: "border-slate-200 border-t-accent-teal bg-white text-brand-900",
+    link: ["study-in-germany", "Plan an application"],
+    cardStyle: "border-line border-t-accent-teal bg-surface text-ink",
     iconStyle: "bg-[#e5f8f4] text-[#087c72]",
     title: "Application management",
     description:
@@ -53,8 +58,8 @@ const services = [
   },
   {
     Icon: FileText,
-    cardStyle:
-      "border-slate-200 border-t-accent-violet bg-white text-brand-900",
+    link: ["guides", "View study guides"],
+    cardStyle: "border-line border-t-accent-violet bg-surface text-ink",
     iconStyle: "bg-[#f2ebff] text-violet-700",
     title: "SOP, CV and LOR guidance",
     description:
@@ -67,7 +72,8 @@ const services = [
   },
   {
     Icon: BadgeCheck,
-    cardStyle: "border-slate-200 border-t-accent-cyan bg-white text-brand-900",
+    link: ["aps-certificate-germany", "Read the APS guide"],
+    cardStyle: "border-line border-t-accent-cyan bg-surface text-ink",
     iconStyle: "bg-[#e7f9fc] text-[#087f91]",
     title: "APS guidance",
     description:
@@ -80,8 +86,9 @@ const services = [
   },
   {
     Icon: GraduationCap,
-    cardStyle: "border-slate-200 border-t-gold-500 bg-white text-brand-900",
-    iconStyle: "bg-gold-100 text-brand-900",
+    link: ["scholarships-in-germany", "Explore funding"],
+    cardStyle: "border-line border-t-gold-500 bg-surface text-ink",
+    iconStyle: "bg-gold-100 dark:bg-amber-400/15 text-ink",
     title: "Scholarship consultation",
     description:
       "Support to explore relevant funding opportunities and prepare a stronger scholarship application where eligible.",
@@ -89,7 +96,8 @@ const services = [
   },
   {
     Icon: Landmark,
-    cardStyle: "border-slate-200 border-t-accent-teal bg-white text-brand-900",
+    link: ["blocked-account-germany", "Compare account requirements"],
+    cardStyle: "border-line border-t-accent-teal bg-surface text-ink",
     iconStyle: "bg-[#e5f8f4] text-[#087c72]",
     title: "Blocked account and visa",
     description:
@@ -102,7 +110,8 @@ const services = [
   },
   {
     Icon: Plane,
-    cardStyle: "border-slate-200 border-t-accent-coral bg-white text-brand-900",
+    link: ["germany-student-visa", "Check visa preparation"],
+    cardStyle: "border-line border-t-accent-coral bg-surface text-ink",
     iconStyle: "bg-[#fff0ed] text-[#d84a3a]",
     title: "Pre-departure support",
     description:
@@ -126,28 +135,31 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="bg-slate-50 bg-services py-24 lg:py-28">
+    <section id="services" className="bg-soft bg-services py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center reveal">
-          <p className="section-label justify-center">
-            Complete consultancy services
-          </p>
-          <h2 className="section-title">
-            Professional support from your first question to your first day in
-            Germany.
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-slate-600">
+          <p className="section-label justify-center">Application support</p>
+          <h2 className="section-title">Choose the support you need.</h2>
+          <p className="mt-5 text-lg leading-8 text-body">
             Choose complete support or speak with us about the specific stage
             where you need help.
           </p>
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map(
-            ({ Icon, title, description, items, cardStyle, iconStyle }) => (
+            ({
+              Icon,
+              title,
+              description,
+              items,
+              cardStyle,
+              iconStyle,
+              link,
+            }) => (
               <article
                 key={title}
                 className={`
-                  reveal relative min-h-[370px] overflow-hidden rounded-[22px] border border-t-4 px-7 py-8
+                  reveal relative flex flex-col min-h-[370px] overflow-hidden rounded-2xl border border-t-4 px-7 py-8
                   shadow-[0_10px_30px_rgba(7,29,65,.04)] after:absolute after:inset-x-0 after:bottom-0
                   after:h-[5px] after:origin-left after:scale-x-0 after:bg-flag after:transition-transform
                   hover:-translate-y-1.5 hover:shadow-[0_20px_48px_rgba(7,29,65,.1)] hover:after:scale-x-100
@@ -160,20 +172,20 @@ export default function Services() {
                 >
                   <Icon aria-hidden="true" />
                 </span>
-                <h3 className="mb-[13px] font-display text-lg font-extrabold leading-[1.35]">
+                <h3 className="mb-[13px] text-[19px] font-bold leading-[1.35]">
                   {title}
                 </h3>
                 <p
-                  className={`text-[15px] leading-[1.7] ${items ? "text-slate-500" : "text-white/[.68]"}`}
+                  className={`text-[15px] leading-[1.7] ${items ? "text-muted" : "text-white/[.68]"}`}
                 >
                   {description}
                 </p>
                 {items ? (
-                  <ul className="mt-5 grid gap-2 border-t border-slate-200 pt-[18px]">
+                  <ul className="mt-5 grid gap-2 border-t border-line pt-[18px]">
                     {items.map((item) => (
                       <li
                         key={item}
-                        className="relative pl-[18px] text-[12px] font-semibold text-slate-600 before:absolute before:left-0 before:top-2 before:size-1.5 before:rounded-full before:bg-gold-500"
+                        className="relative pl-[18px] text-[12px] font-semibold text-body before:absolute before:left-0 before:top-2 before:size-1.5 before:rounded-full before:bg-gold-500"
                       >
                         {item}
                       </li>
@@ -181,7 +193,7 @@ export default function Services() {
                   </ul>
                 ) : (
                   <a
-                    className="absolute bottom-8 left-7 inline-flex items-center gap-2 text-[13px] font-extrabold text-gold-400"
+                    className="mt-auto pt-6 inline-flex items-center gap-2 text-[13px] font-extrabold text-gold-400"
                     href="https://wa.me/916305452339?text=Hello%20EuroStep%20Germany%2C%20I%20would%20like%20to%20understand%20your%20complete%20consultancy%20services."
                     target="_blank"
                     rel="noopener noreferrer"
@@ -189,6 +201,15 @@ export default function Services() {
                     Discuss complete support{" "}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
+                )}
+                {link && (
+                  <Link
+                    className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-action hover:underline"
+                    to={hrefFor(link[0])}
+                  >
+                    {link[1]}
+                    <ArrowRight className="size-4" />
+                  </Link>
                 )}
               </article>
             ),

@@ -2,27 +2,176 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer components {
-  .section-label {
-    @apply flex items-center gap-2.5 text-xs font-extrabold uppercase leading-normal tracking-[.15em] text-gold-600;
-    @apply before:inline-block before:h-[3px] before:w-6 before:bg-flag;
+@layer base {
+  :root {
+    --canvas: 255 255 255;
+    --surface: 255 255 255;
+    --soft: 242 246 252;
+    --ink: 7 29 65;
+    --body: 71 85 105;
+    --muted: 81 97 119;
+    --line: 222 230 240;
+    --action: 21 75 196;
   }
-
-  .section-title {
-    @apply mt-4 font-display text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.17] tracking-[-.035em] text-brand-900 max-[521px]:text-[34px];
+  .dark {
+    --canvas: 9 20 36;
+    --surface: 18 35 57;
+    --soft: 13 28 48;
+    --ink: 240 246 255;
+    --body: 195 209 228;
+    --muted: 171 190 214;
+    --line: 48 68 93;
+    --action: 137 186 255;
   }
-
-  .reveal {
-    @apply motion-safe:transition motion-safe:duration-[650ms];
+  *,
+  ::before,
+  ::after {
+    @apply border-line;
   }
-
-  .reveal[data-pending] {
-    @apply motion-safe:translate-y-[18px] motion-safe:opacity-0;
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-action;
+  }
+  [id] {
+    @apply scroll-mt-24;
   }
 }
 
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full px-6 text-[15px] font-bold transition duration-200 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-[0_6px_16px_rgba(21,75,196,.14)] hover:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply border border-ink/25 bg-surface/75 text-ink hover:border-action hover:bg-surface hover:text-action;
+  }
+
+  .section-label {
+    @apply flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.16em] text-action sm:text-xs;
+  }
+  .section-title {
+    @apply mt-4 font-display text-[clamp(36px,4vw,54px)] font-medium leading-[1.08] tracking-[-.045em] text-ink;
+  }
+}
+
+#root:not(:empty) + #startup {
+  display: none;
+}
+img[data-loading],
+.skeleton {
+  background: linear-gradient(
+      105deg,
+      rgb(var(--line)) 30%,
+      rgb(var(--soft)) 48%,
+      rgb(var(--line)) 66%
+    )
+    100% 0 / 300% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes illuminate {
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(150vmax at var(--origin));
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(7%) scale(1.04);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    translate: 0 14px;
+  }
+}
+@keyframes expand {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: illuminate 0.52s ease-out;
+  }
+  [data-intro] > * {
+    animation: arrive 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  [data-intro] > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  [data-intro] > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  [data-intro] > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+  .ink-stroke {
+    animation: draw 0.8s 0.35s ease-out backwards;
+  }
+  details[open] > p {
+    animation: expand 0.26s ease-out;
+  }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 768px) {
+      .hero-scene {
+        view-timeline: --landscape;
+      }
+      .hero-photo {
+        animation: drift linear both;
+        animation-timeline: --landscape;
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     @apply !transition-none !animate-none;
   }
 }

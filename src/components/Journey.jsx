@@ -61,20 +61,18 @@ const reasons = [
 export default function Journey() {
   return (
     <>
-      <section className="bg-slate-50 py-24 lg:py-28">
+      <section className="bg-soft py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-[.75fr_1.25fr]">
             <div className="reveal">
               <p className="section-label">How the journey works</p>
-              <h2 className="section-title">
-                A structured process with clear next steps.
-              </h2>
-              <p className="mt-6 leading-8 text-slate-600">
+              <h2 className="section-title">From first call to campus.</h2>
+              <p className="mt-6 leading-8 text-body">
                 Every student journey is different, but the right sequence
                 prevents missed deadlines and unnecessary confusion.
               </p>
               <a
-                className="mt-8 inline-flex font-bold text-brand-900 underline decoration-gold-500 decoration-2 underline-offset-8"
+                className="mt-8 inline-flex font-bold text-ink underline decoration-gold-500 decoration-2 underline-offset-8"
                 href="https://wa.me/916305452339?text=Hello%20EuroStep%20Germany%2C%20please%20help%20me%20plan%20my%20application%20timeline."
                 target="_blank"
                 rel="noopener noreferrer"
@@ -87,16 +85,16 @@ export default function Journey() {
               {steps.map(({ title, description }, index) => (
                 <li
                   key={title}
-                  className="grid min-h-[150px] grid-cols-[45px_1fr] gap-4 rounded-[18px] border border-l-4 border-slate-200 bg-white p-6 [&:nth-child(3n+1)]:border-l-accent-blue [&:nth-child(3n+2)]:border-l-accent-teal [&:nth-child(3n)]:border-l-accent-violet"
+                  className="grid min-h-[150px] grid-cols-[45px_1fr] gap-4 rounded-[18px] border border-l-4 border-line bg-surface p-6 [&:nth-child(3n+1)]:border-l-accent-blue [&:nth-child(3n+2)]:border-l-accent-teal [&:nth-child(3n)]:border-l-accent-violet"
                 >
-                  <span className="grid size-[45px] place-items-center rounded-full bg-gold-100 text-[12px] font-extrabold text-brand-900">
+                  <span className="grid size-[45px] place-items-center rounded-full bg-gold-100 dark:bg-amber-400/15 text-[12px] font-extrabold text-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="mb-[7px] mt-[3px] font-display text-[15px] font-extrabold text-brand-900">
+                    <h3 className="mb-[7px] mt-[3px] text-[16px] font-bold text-ink">
                       {title}
                     </h3>
-                    <p className="text-[13px] leading-[1.6] text-slate-500">
+                    <p className="text-sm leading-[1.65] text-muted">
                       {description}
                     </p>
                   </div>
@@ -107,29 +105,27 @@ export default function Journey() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-28">
+      <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center reveal">
             <p className="section-label justify-center">
               Why students choose us
             </p>
-            <h2 className="section-title">
-              Professional consultation with a student-first mindset.
-            </h2>
+            <h2 className="section-title">How we work with students.</h2>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {reasons.map(({ title, description, theme }, index) => (
               <div
                 key={title}
-                className={`reveal min-h-[250px] border-t-4 px-[25px] py-[30px] ${theme}`}
+                className={`reveal dark:bg-surface min-h-[250px] border-t-4 px-[25px] py-[30px] ${theme}`}
               >
                 <span className="text-[12px] font-extrabold text-gold-500">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mb-3 mt-[42px] font-display text-[18px] font-extrabold text-brand-900">
+                <h3 className="mb-3 mt-[42px] font-display text-[18px] font-extrabold text-ink">
                   {title}
                 </h3>
-                <p className="text-[13px] leading-[1.7] text-slate-500">
+                <p className="text-[13px] leading-[1.7] text-muted">
                   {description}
                 </p>
               </div>

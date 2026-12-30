@@ -117,7 +117,7 @@ export const guides = [
   {
     slug: "aps-certificate-germany",
     label: "APS certificate for Germany",
-    title: "APS Certificate for Germany | India Application Checklist",
+    title: "APS Certificate for Germany | India Application Guide",
     description:
       "Find the relevant APS India checklist, organize academic documents and track verification for your Germany study application.",
     intro:
@@ -170,7 +170,7 @@ export const guides = [
   {
     slug: "blocked-account-germany",
     label: "Blocked account for Germany",
-    title: "Blocked Account for Germany | Student Funding Checklist",
+    title: "Blocked Account for Germany | Student Funding Guide",
     description:
       "Questions to ask about proof of funds, blocked account confirmation, fees and access to money when preparing to study in Germany.",
     intro:
@@ -219,14 +219,5 @@ export const guides = [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
       ],
     ],
-  },
-  {
-    slug: "success-stories",
-    label: "Student success stories",
-    title: "Student Success Stories | German University Admissions",
-    description:
-      "Read how Govind, Lahari and Sandeep approached applications to German universities and what they found helpful along the way.",
-    intro:
-      "Govind describes how he selected a public university, Lahari explains how she organized her application, and Sandeep shares his experience receiving three offers. Each story reflects an individual outcome.",
   },
 ];

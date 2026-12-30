@@ -8,7 +8,6 @@ const photographs = [
   "eurostep-consultation",
   "scholarship-financial-planning",
 ];
-const admissions = { govind: " (1)", sandeep: "", lahari: " (2)" };
 
 async function generate(source, name, transform) {
   const file = output + "/" + name;
@@ -25,21 +24,40 @@ async function generate(source, name, transform) {
   await transform(sharp(source)).toFile(file);
 }
 
+for (const width of [768, 1280, 1860]) {
+  await generate(
+    "images/heidelberg-students.png",
+    "heidelberg-" + width + ".webp",
+    (image) => image.resize(width).webp({ quality: 86 }),
+  );
+}
+
+const scenes = ["campus", "library", "documents", "arrival"];
+for (const [index, scene] of scenes.entries()) {
+  for (const width of [480, 768]) {
+    await generate(
+      "images/study-scenes.png",
+      scene + "-" + width + ".webp",
+      (image) =>
+        image
+          .extract({
+            left: (index % 2) * 768,
+            top: Math.floor(index / 2) * 512,
+            width: 768,
+            height: 512,
+          })
+          .resize(width)
+          .webp({ quality: 84 }),
+    );
+  }
+}
+
 for (const photo of photographs) {
   for (const width of [480, 768, 1122]) {
     await generate(
       "images/" + photo + ".png",
       photo + "-" + width + ".webp",
       (image) => image.resize(width).webp({ quality: 82 }),
-    );
-  }
-}
-for (const [student, suffix] of Object.entries(admissions)) {
-  const source =
-    "images/WhatsApp Image 2026-09-12 at 1.31.15 PM" + suffix + ".jpeg";
-  for (const width of [480, 768, 1079]) {
-    await generate(source, student + "-admission-" + width + ".webp", (image) =>
-      image.resize(width).webp({ quality: width === 1079 ? 94 : 85 }),
     );
   }
 }

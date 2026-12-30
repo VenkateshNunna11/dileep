@@ -1,18 +1,17 @@
+import { Link } from "react-router";
 export default function Logo({ footer = false }) {
   return (
-    <a
-      href={import.meta.env.BASE_URL}
-      className={
-        footer ? "flex items-center gap-3" : "mr-auto flex items-center gap-3"
-      }
+    <Link
+      to="/"
+      className="inline-flex shrink-0 items-center gap-2"
       aria-label="EuroStep Germany home"
     >
       <span
-        className={`grid h-[50px] w-[58px] shrink-0 place-items-center rounded-[14px] ${footer ? "bg-white" : "bg-[#f7f9fc]"}`}
+        className={`grid h-11 w-[52px] shrink-0 place-items-center rounded-xl ${footer ? "bg-white" : "bg-transparent"}`}
         aria-hidden="true"
       >
         <svg
-          className="h-10 w-[51px] overflow-visible fill-none [&_circle]:fill-gold-500"
+          className={`h-11 w-[54px] overflow-visible fill-none [&_circle]:fill-gold-500 ${footer ? "" : "dark:[&>path]:stroke-ink dark:[&>path:nth-child(even)]:stroke-action"}`}
           strokeLinecap="round"
           strokeLinejoin="round"
           viewBox="0 0 76 56"
@@ -48,16 +47,16 @@ export default function Logo({ footer = false }) {
       </span>
       <span className="leading-none">
         <strong
-          className={`block font-display text-[17px] font-black tracking-[-.02em] ${footer ? "text-white" : "text-brand-900"}`}
+          className={`block text-[23px] font-extrabold tracking-[-.045em] ${footer ? "text-white" : "text-ink"}`}
         >
           EuroStep
         </strong>
         <small
-          className={`mt-1.5 block text-[10px] font-bold tracking-[.3em] ${footer ? "text-gold-400" : "text-gold-600"}`}
+          className={`mt-1 block text-[10px] font-bold tracking-[.36em] ${footer ? "text-gold-400" : "text-action"}`}
         >
           GERMANY
         </small>
       </span>
-    </a>
+    </Link>
   );
 }

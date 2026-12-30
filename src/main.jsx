@@ -1,30 +1,25 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/manrope";
-import "../styles.css";
-import App from "./App";
-import { guides } from "./guides";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import { createRoutes } from "./routes";
 
 const root = document.getElementById("root");
-const slug = location.pathname
-  .slice(import.meta.env.BASE_URL.length)
-  .replace(/\/?(?:index\.html)?$/, "");
-const guide = guides.find((page) => page.slug === slug);
 const year = Number(root.dataset.year) || new Date().getFullYear();
+const router = createBrowserRouter(createRoutes(year), {
+  basename: import.meta.env.BASE_URL,
+});
 const app = (
   <StrictMode>
-    <App slug={slug} year={year} />
+    <RouterProvider router={router} />
   </StrictMode>
 );
 
 if (root.hasChildNodes()) {
   hydrateRoot(root, app);
 } else {
-  if (guide) {
-    document.title = guide.title + " | EuroStep Germany";
-    document.querySelector('meta[name="description"]').content =
-      guide.description;
-  }
   createRoot(root).render(app);
 }

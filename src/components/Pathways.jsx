@@ -69,21 +69,18 @@ export default function Pathways() {
   return (
     <section
       id="pathways"
-      className="relative overflow-hidden bg-white bg-pathways py-24 lg:py-28"
+      className="relative overflow-hidden bg-surface bg-pathways py-14 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[.78fr_1.22fr] lg:items-end">
           <div className="reveal">
             <p className="section-label">Study pathways</p>
-            <h2 className="section-title">
-              Find a program direction that fits your background and ambition.
-            </h2>
+            <h2 className="section-title">Explore six fields of study.</h2>
           </div>
           <div className="reveal">
-            <p className="max-w-2xl text-base leading-8 text-slate-600 lg:ml-auto">
-              A successful shortlist starts with subject fit—not only rankings.
-              We map your previous coursework, projects and career goals to
-              relevant English- and German-taught options.
+            <p className="max-w-2xl text-base leading-8 text-body lg:ml-auto">
+              We compare your previous coursework, projects and career goals
+              with relevant English- and German-taught options.
             </p>
           </div>
         </div>
@@ -96,7 +93,7 @@ export default function Pathways() {
                 className={`
                   reveal relative overflow-hidden rounded-3xl border
                   border-[color-mix(in_srgb,var(--accent)_20%,white)]
-                  bg-[linear-gradient(145deg,var(--tint),white_64%)] p-7 shadow-[0_16px_42px_rgba(7,29,65,.07)]
+                  bg-[linear-gradient(145deg,var(--tint),white_64%)] dark:bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent)_14%,#12223a),#12223a_64%)] dark:border-line p-7 shadow-[0_16px_42px_rgba(7,29,65,.07)]
                   after:absolute after:-right-11 after:-top-[45px] after:size-[110px] after:rounded-full
                   after:border-[23px] after:border-[color-mix(in_srgb,var(--accent)_15%,transparent)]
                   hover:-translate-y-1.5 hover:shadow-[0_24px_54px_rgba(7,29,65,.12)] min-[521px]:min-h-[310px]
@@ -106,16 +103,14 @@ export default function Pathways() {
                 <span className="mb-7 grid size-[52px] place-items-center rounded-[15px] bg-[var(--accent)] text-white shadow-[0_10px_24px_color-mix(in_srgb,var(--accent)_28%,transparent)]">
                   <Icon aria-hidden="true" />
                 </span>
-                <p className="mb-1.5 text-[11px] font-extrabold uppercase tracking-[.13em] text-[var(--accent)]">
+                <p className="mb-1.5 text-[11px] font-extrabold uppercase tracking-[.13em] text-[color-mix(in_srgb,var(--accent)_62%,#08142d)] dark:text-[color-mix(in_srgb,var(--accent)_52%,white)]">
                   {category}
                 </p>
-                <h3 className="font-display text-[19px] font-extrabold text-brand-900">
-                  {title}
-                </h3>
-                <p className="mb-[22px] mt-[13px] text-sm leading-[1.7] text-slate-500">
+                <h3 className="text-xl font-bold text-ink">{title}</h3>
+                <p className="mb-[22px] mt-[13px] text-sm leading-[1.7] text-muted">
                   {description}
                 </p>
-                <span className="block border-t border-[color-mix(in_srgb,var(--accent)_17%,white)] pt-[17px] text-[11px] font-bold leading-[1.6] text-slate-600">
+                <span className="block border-t border-[color-mix(in_srgb,var(--accent)_17%,white)] dark:border-line pt-[17px] text-[11px] font-bold leading-[1.6] text-body">
                   {detail}
                 </span>
               </article>
@@ -123,12 +118,12 @@ export default function Pathways() {
           )}
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[20px] border border-[#dbe5f3] bg-white px-7 py-6 shadow-[0_12px_35px_rgba(7,29,65,.06)] md:flex-row md:items-center mt-8 reveal">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[20px] border border-line bg-surface px-7 py-6 shadow-[0_12px_35px_rgba(7,29,65,.06)] md:flex-row md:items-center mt-8 reveal">
           <div>
-            <strong className="font-display text-brand-900">
+            <strong className="font-display text-ink">
               Not sure which specialization fits?
             </strong>
-            <p className="mt-1 text-[13px] text-slate-500">
+            <p className="mt-1 text-[13px] text-muted">
               Bring your transcript and goals—we will help you compare realistic
               directions.
             </p>

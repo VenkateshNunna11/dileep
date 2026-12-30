@@ -1,10 +1,21 @@
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
+        canvas: "rgb(var(--canvas) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        soft: "rgb(var(--soft) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        body: "rgb(var(--body) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        action: "rgb(var(--action) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
         brand: {
+          600: "#154bc4",
           50: "#f2f6fc",
+          100: "#e4ecf8",
           800: "#0b2b5d",
           900: "#071d41",
           950: "#04132d",
@@ -26,23 +37,19 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter Variable", "sans-serif"],
-        display: ["Manrope Variable", "sans-serif"],
+        sans: ["DM Sans Variable", "sans-serif"],
+        display: ["Newsreader Variable", "Georgia", "serif"],
       },
       backgroundImage: {
-        hero: "radial-gradient(circle at 82% 14%, rgba(124, 58, 237, 0.11), transparent 26%), radial-gradient(circle at 66% 88%, rgba(6, 182, 212, 0.12), transparent 26%), linear-gradient(135deg, #f7f9ff 0%, #ffffff 48%, #fff8e8 100%)",
         services:
           "radial-gradient(circle at 8% 15%, rgba(37, 99, 235, 0.08), transparent 24%), radial-gradient(circle at 92% 76%, rgba(13, 148, 136, 0.08), transparent 26%)",
         consultation:
           "radial-gradient(circle at 24% 10%, rgba(124, 58, 237, 0.22), transparent 35%), linear-gradient(135deg, #071d41, #123b78)",
-        results:
-          "radial-gradient(circle at 8% 22%, rgba(37, 99, 235, 0.26), transparent 28%), radial-gradient(circle at 92% 78%, rgba(124, 58, 237, 0.18), transparent 27%)",
         pathways:
           "radial-gradient(circle at 0 0, rgba(124, 58, 237, 0.08), transparent 27%), radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.1), transparent 28%)",
         resources:
           "radial-gradient(circle at 2% 10%, rgba(6, 182, 212, 0.2), transparent 28%), radial-gradient(circle at 92% 88%, rgba(124, 58, 237, 0.22), transparent 28%), linear-gradient(135deg, #071d41, #102f68)",
         faq: "radial-gradient(circle at 0 20%, rgba(37, 99, 235, 0.09), transparent 25%), radial-gradient(circle at 100% 80%, rgba(124, 58, 237, 0.08), transparent 28%)",
-        menu: "radial-gradient(circle at 5% 0, rgba(37, 99, 235, 0.13), transparent 28%), radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.12), transparent 31%)",
         flag: "linear-gradient( 90deg, #171717 0 33%, #d52331 33% 66%, #f4c400 66% )",
       },
       keyframes: {

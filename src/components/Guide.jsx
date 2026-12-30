@@ -1,68 +1,76 @@
-import { ArrowUpRight, ChevronRight } from "lucide-react";
-import Stories from "./Stories";
-import Results from "./Results";
-import Contact from "./Contact";
+import { Link } from "react-router";
+import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { hrefFor, studyGuides } from "../pages";
+import StudyPlan from "./StudyPlan";
 
-export default function Guide({ guide }) {
+export default function Guide({ guide, children }) {
+  const next =
+    studyGuides[(studyGuides.indexOf(guide) + 1) % studyGuides.length];
   return (
     <>
-      <article id="top" className="bg-hero px-4 py-16 sm:px-6 lg:py-24">
-        <div className="mx-auto max-w-3xl">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-10 flex items-center gap-2 text-sm font-semibold text-slate-600"
-          >
-            <a href={import.meta.env.BASE_URL} className="hover:underline">
-              Home
-            </a>
-            <ChevronRight className="size-4" aria-hidden="true" />
-            <span aria-current="page">{guide.label}</span>
-          </nav>
-          <p className="section-label">EuroStep Germany</p>
-          <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand-900 sm:text-5xl">
-            {guide.title.split(" | ").join(" — ")}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">{guide.intro}</p>
-          {guide.steps?.map(([title, body]) => (
-            <section key={title} className="mt-10">
-              <h2 className="font-display text-2xl font-extrabold text-brand-900">
-                {title}
-              </h2>
-              <p className="mt-3 leading-7 text-slate-700">{body}</p>
+      <div className="wrap grid items-start gap-10 py-16 lg:grid-cols-[1fr_320px] lg:gap-24 lg:py-20">
+        <article data-stagger className="space-y-10">
+          {guide.steps.map(([title, body], i) => (
+            <section key={title} className="flex items-start gap-4 sm:gap-6">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-soft text-sm font-bold text-action">
+                0{i + 1}
+              </span>
+              <div>
+                <h2 className="mt-1 font-display text-[30px] font-medium leading-tight tracking-tight text-ink">
+                  {title}
+                </h2>
+                <p className="mt-3 text-[17px] leading-8 text-body">{body}</p>
+              </div>
             </section>
           ))}
-          {guide.sources && (
-            <aside className="mt-12 rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="mb-4 font-display text-lg font-extrabold text-brand-900">
-                Official resources
-              </h2>
-              <ul className="space-y-3">
-                {guide.sources.map(([name, url]) => (
-                  <li key={url}>
-                    <a
-                      className="inline-flex items-center gap-2 font-semibold text-brand-800 underline underline-offset-4"
-                      href={url}
-                    >
-                      {name}
-                      <ArrowUpRight
-                        className="size-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          )}
-        </div>
-      </article>
-      {guide.slug === "success-stories" && (
-        <>
-          <Stories />
-          <Results />
-        </>
-      )}
-      <Contact />
+        </article>
+        <aside className="rounded-2xl border border-line p-7 lg:sticky lg:top-28">
+          <h2 className="font-display text-2xl font-medium text-ink">
+            Official resources
+          </h2>
+          <ul className="mt-5 space-y-4">
+            {guide.sources.map(([name, url]) => (
+              <li key={url}>
+                <a
+                  className="flex items-start justify-between gap-3 text-[15px] font-semibold text-action hover:underline"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {name}
+                  <ArrowUpRight
+                    className="mt-1 size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 border-t pt-5 text-sm leading-6 text-body">
+            Check the latest requirements for your course and intake before
+            applying.
+          </p>
+        </aside>
+      </div>
+      {children}
+      <StudyPlan slug={guide.slug} />
+      <nav
+        aria-label="More guides"
+        className="wrap py-10 flex flex-wrap justify-between gap-6 font-semibold text-action"
+      >
+        <Link
+          className="inline-flex items-center gap-2 hover:underline"
+          to={hrefFor("guides")}
+        >
+          <ArrowLeft className="size-4" /> All guides
+        </Link>
+        <Link
+          className="inline-flex items-center gap-2 hover:underline"
+          to={hrefFor(next.slug)}
+        >
+          {next.label} <ArrowRight className="size-4" />
+        </Link>
+      </nav>
     </>
   );
 }

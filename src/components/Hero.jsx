@@ -1,142 +1,217 @@
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { Link } from "react-router";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  GraduationCap,
+  Landmark,
+  MapPin,
+  MessagesSquare,
+  Route,
+} from "lucide-react";
 import ResponsiveImage from "./ResponsiveImage";
+import { hrefFor } from "../pages";
+
+const benefits = [
+  [
+    Landmark,
+    "Public universities",
+    "Our first preference",
+    "german-public-universities",
+  ],
+  [
+    GraduationCap,
+    "Personalized guidance",
+    "Based on your profile",
+    "consultation",
+  ],
+  [MessagesSquare, "Germany-based team", "Direct, local insight", "about"],
+  [Route, "End-to-end support", "From application to arrival", "services"],
+];
+
+const options = [
+  [
+    "bachelors-in-germany",
+    "Bachelor’s in Germany",
+    "Check your school qualifications and explore direct entry or a foundation year.",
+    "campus",
+  ],
+  [
+    "masters-in-germany",
+    "Master’s in Germany",
+    "Match your coursework and research interests with the right master’s program.",
+    "library",
+  ],
+  [
+    "study-pathways",
+    "Explore study fields",
+    "Compare six subject areas, from engineering to business and applied sciences.",
+    "germany-students-campus",
+  ],
+];
 
 export default function Hero() {
   return (
     <>
-      <section
-        id="top"
-        className="relative overflow-hidden bg-hero py-16 lg:py-24"
-      >
-        <div className="bg-[radial-gradient(rgba(11,43,93,.16)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:linear-gradient(90deg,#000,transparent_72%)] absolute inset-0 opacity-40"></div>
-        <div className="absolute -right-44 -top-48 h-[520px] w-[520px] rounded-full bg-gold-100/60 blur-3xl"></div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
-          <div className="reveal">
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-gold-500/25 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[.14em] text-gold-600 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-germany-red"></span>
-              Germany education specialists
-            </div>
-            <h1 className="max-w-3xl font-display text-5xl font-extrabold leading-[1.05] tracking-[-.05em] text-brand-900 sm:text-6xl lg:text-[70px]">
-              Study in Germany with a strategy built for{" "}
-              <span className="relative z-0 min-[521px]:whitespace-nowrap after:absolute after:inset-x-0 after:bottom-1 after:-z-10 after:h-2.5 after:-rotate-1 after:bg-gold-400/[.66]">
-                your profile.
-              </span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-              EuroStep Germany provides honest, personal and end-to-end
-              consultation for public university admissions. We help you
-              understand your options, strengthen your application and move
-              forward with clarity.
-            </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <a
-                className="inline-flex min-h-14 items-center justify-center rounded-xl bg-brand-900 px-7 text-sm font-bold text-white shadow-xl shadow-brand-900/20 transition hover:-translate-y-0.5 hover:bg-brand-800"
-                href="https://wa.me/916305452339?text=Hello%20EuroStep%20Germany%2C%20I%20want%20to%20study%20in%20Germany.%20Please%20evaluate%20my%20profile."
-                target="_blank"
-                rel="noopener noreferrer"
+      <section className="relative isolate overflow-clip bg-[#f7faff] dark:bg-[#091424]">
+        <div
+          data-intro
+          className="wrap relative z-10 flex flex-col items-start pb-6 pt-12 sm:pt-16 md:min-h-[520px] md:justify-center md:py-16 lg:min-h-[clamp(560px,44vw,710px)]"
+        >
+          <p className="section-label !text-ink">
+            <span
+              className="h-[15px] w-[23px] rounded-[2px] bg-[linear-gradient(#181818_33.33%,#dd2234_33.33%_66.66%,#ffce00_66.66%)] shadow-sm"
+              aria-hidden="true"
+            />{" "}
+            Germany education specialists
+          </p>
+          <h1 className="mt-7 font-display text-[clamp(39px,11.4vw,74px)] font-medium leading-[1.04] tracking-[-.045em] max-[340px]:text-[37px] text-ink md:text-[5.55vw] lg:text-[clamp(62px,5.65vw,94px)]">
+            Study in Germany
+            <br />
+            with{" "}
+            <em className="relative whitespace-nowrap font-normal text-action">
+              confidence.
+              <svg
+                viewBox="0 0 330 18"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="ink-stroke absolute -bottom-[.06em] left-0 h-[.21em] w-full overflow-visible fill-[#eeb238]"
               >
-                Get a free profile evaluation
-                <ArrowUpRight className="ml-3 h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                className="inline-flex min-h-14 items-center justify-center rounded-xl border border-slate-300 bg-white px-7 text-sm font-bold text-brand-900 transition hover:border-gold-500 hover:bg-gold-50"
-                href="#results"
-              >
-                Explore student results{" "}
-                <ArrowDown className="ml-3 h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-            <div className="mt-9 grid max-w-2xl grid-cols-1 gap-3 text-sm font-semibold text-slate-600 sm:grid-cols-3">
-              {[
-                "Public universities first",
-                "Profile-based planning",
-                "Support from Germany",
-              ].map((benefit) => (
-                <p key={benefit} className="flex items-center gap-2">
-                  <span className="inline-grid size-[22px] place-items-center rounded-full bg-[#e7f8ef] text-[#178d49]">
-                    <Check
-                      className="size-[13px] stroke-[3]"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  {benefit}
-                </p>
-              ))}
-            </div>
+                <path d="M2 14Q94 -4 231 3Q280 5 329 14Q332 17 326 16Q189 1 5 18Q-2 18 2 14Z" />
+              </svg>
+            </em>
+          </h1>
+          <p className="mt-7 max-w-[510px] text-[16px] leading-[1.7] text-body sm:text-lg md:w-[45%] lg:mt-8 lg:text-[19px]">
+            We guide you from choosing the right public university to submitting
+            your application, preparing for your visa and settling into life in
+            Germany.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3 max-[440px]:w-full max-[379px]:[&_a]:w-full md:max-lg:gap-2 lg:mt-9 lg:gap-4">
+            <Link
+              className="btn-primary max-[490px]:min-h-12 max-[490px]:px-4 max-[490px]:text-[13px] md:max-lg:px-4 md:max-lg:text-sm"
+              to={hrefFor("consultation")}
+            >
+              Free profile review{" "}
+              <ArrowRight className="size-[18px]" aria-hidden="true" />
+            </Link>
+            <Link
+              className="btn-secondary max-[490px]:min-h-12 max-[490px]:px-4 max-[490px]:text-[13px] md:max-lg:px-4 md:max-lg:text-sm"
+              to={hrefFor("services")}
+            >
+              Our services{" "}
+              <ArrowUpRight className="size-[17px]" aria-hidden="true" />
+            </Link>
           </div>
-          <div className="relative reveal">
-            <div className="relative ml-auto max-w-[560px] overflow-hidden rounded-[32px] border-[10px] border-white bg-white shadow-soft">
-              <ResponsiveImage
-                name="germany-students-campus"
-                sizes="(min-width: 1280px) 531px, (min-width: 1024px) 43vw, (min-width: 640px) 540px, 92vw"
-                priority
-                className="h-[520px] w-full object-cover"
-                alt="International students walking together on a German university campus"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950 via-brand-950/55 to-transparent px-7 pb-16 pt-24 text-white">
-                <p className="mb-1 font-display text-xl font-bold">
-                  Your Germany plan starts with clarity.
-                </p>
-                <p className="mb-0 text-sm text-white/75">
-                  Profile review · Program strategy · Application roadmap
-                </p>
-              </div>
-              <div className="absolute right-0 top-10 grid w-2 overflow-hidden">
-                <span className="h-11 bg-black"></span>
-                <span className="h-11 bg-germany-red"></span>
-                <span className="h-11 bg-germany-yellow"></span>
-              </div>
-            </div>
-            <div className="absolute -left-3 top-12 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-card backdrop-blur sm:-left-10">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-100 font-display text-xs font-extrabold text-brand-900">
-                  DE
-                </span>
-                <p className="mb-0 text-xs leading-5">
-                  <strong className="block text-sm text-brand-900">
-                    Germany-based guidance
-                  </strong>
-                  Practical support at every stage
-                </p>
-              </div>
-            </div>
-            <div className="absolute -bottom-5 right-2 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-card sm:right-8">
-              <p className="mb-0 text-xs text-slate-500">
-                <strong className="mb-1 block font-display text-lg text-brand-900">
-                  Public university focus
-                </strong>
-                Options selected for long-term value
-              </p>
-            </div>
+        </div>
+        <div className="hero-scene relative h-[75vw] max-h-[455px] sm:h-[58vw] md:absolute md:inset-0 md:h-auto md:max-h-none">
+          <ResponsiveImage
+            name="heidelberg"
+            priority
+            sizes="(max-width:767px) 165vw, (max-width:1023px) 1150px, 100vw"
+            className="hero-photo dark:brightness-[.82] size-full object-cover object-[89%_top] md:object-[61%_top] lg:object-top"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#f7faff,transparent_16%)] md:bg-[linear-gradient(90deg,#f7faff_0%,rgba(247,250,255,.99)_27%,rgba(247,250,255,.96)_39%,rgba(247,250,255,.65)_49%,transparent_61%)] dark:bg-[linear-gradient(180deg,#091424,transparent_22%)] dark:md:bg-[linear-gradient(90deg,#091424_0%,rgba(9,20,36,.99)_29%,rgba(9,20,36,.90)_41%,rgba(9,20,36,.42)_54%,rgba(9,20,36,.08)_69%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-950/40 to-transparent md:left-1/2" />
+          <div className="wrap absolute inset-x-0 bottom-5 flex items-center justify-end gap-1.5 text-xs font-medium text-white [text-shadow:0_1px_5px_rgba(0,0,0,.6)] md:bottom-7 sm:text-sm">
+            <MapPin className="size-4" aria-hidden="true" />
+            Heidelberg, Germany
           </div>
         </div>
       </section>
-
-      <section className="border-y border-slate-200 bg-white py-7">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-slate-200 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="px-3 py-3 text-center">
-            <strong className="block font-display text-base text-brand-900">
-              Profile-first
-            </strong>
-            <span className="text-xs text-slate-500">admission planning</span>
+      <nav
+        aria-label="What we offer"
+        className="border-y border-line bg-surface"
+      >
+        <div
+          data-stagger
+          className="wrap grid grid-cols-2 gap-y-7 py-8 md:py-10 lg:grid-cols-4 lg:divide-x lg:divide-ink/10 xl:py-11"
+        >
+          {benefits.map(([Icon, title, description, slug]) => (
+            <Link
+              key={slug}
+              to={hrefFor(slug)}
+              className="group flex flex-col items-start gap-2 pl-1 sm:flex-row sm:items-center sm:gap-4 lg:max-xl:gap-2 lg:justify-center lg:pl-0 lg:first:justify-start lg:last:justify-end"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#edf3ff] dark:bg-blue-400/15 text-action transition group-hover:bg-brand-600 group-hover:text-white sm:size-14 lg:max-xl:size-11">
+                <Icon
+                  strokeWidth={1.65}
+                  className="size-6 sm:size-7"
+                  aria-hidden="true"
+                />
+              </span>
+              <span>
+                <strong className="block text-sm font-bold tracking-[-.025em] text-ink sm:text-base lg:max-xl:text-[14px] xl:text-[17px]">
+                  {title}
+                </strong>
+                <span className="mt-1 block text-xs text-body sm:text-sm lg:max-xl:text-xs">
+                  {description}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </nav>
+      <section className="wrap py-16 lg:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="section-label">Study options</p>
+            <h2 className="section-title">Where would you like to start?</h2>
           </div>
-          <div className="px-3 py-3 text-center">
-            <strong className="block font-display text-base text-brand-900">
-              Transparent
-            </strong>
-            <span className="text-xs text-slate-500">recommendations</span>
-          </div>
-          <div className="px-3 py-3 text-center">
-            <strong className="block font-display text-base text-brand-900">
-              End-to-end
-            </strong>
-            <span className="text-xs text-slate-500">application support</span>
-          </div>
-          <div className="px-3 py-3 text-center">
-            <strong className="block font-display text-base text-brand-900">
-              Student-focused
-            </strong>
-            <span className="text-xs text-slate-500">personal guidance</span>
+          <Link
+            className="mb-2 inline-flex items-center gap-2 font-bold text-action hover:underline"
+            to={hrefFor("guides")}
+          >
+            All study guides <ArrowRight className="size-5" />
+          </Link>
+        </div>
+        <div className="mt-9 grid gap-7 md:grid-cols-3">
+          {options.map(([slug, title, description, image]) => (
+            <Link key={slug} to={hrefFor(slug)} className="reveal group">
+              <div className="aspect-[1.57] overflow-hidden rounded-2xl">
+                <ResponsiveImage
+                  name={image}
+                  sizes="(min-width:768px) 32vw, 95vw"
+                  className="size-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h3 className="mt-6 flex items-center justify-between gap-2 font-display text-[28px] font-medium leading-tight tracking-tight text-ink group-hover:text-action">
+                {title}
+                <ArrowUpRight className="size-5 shrink-0 text-action" />
+              </h3>
+              <p className="mt-2 leading-7 text-body">{description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="bg-soft">
+        <div className="wrap grid items-center gap-10 py-16 md:grid-cols-2 lg:gap-20 lg:py-24">
+          <ResponsiveImage
+            name="eurostep-consultation"
+            className="aspect-[1.28] w-full rounded-2xl object-cover object-[center_40%]"
+          />
+          <div>
+            <p className="section-label">About EuroStep</p>
+            <h2 className="section-title">
+              Advice from Germany, tailored to your goals.
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-body">
+              We start with your transcript, budget and ambitions. Together, we
+              compare courses, check subject requirements and build a shortlist
+              you can explain with confidence.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-6 font-bold text-action">
+              <Link
+                className="inline-flex items-center gap-2 hover:underline"
+                to={hrefFor("about")}
+              >
+                Our approach <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                className="inline-flex items-center gap-2 hover:underline"
+                to={hrefFor("success-stories")}
+              >
+                Student stories <ArrowRight className="size-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

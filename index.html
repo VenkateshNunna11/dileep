@@ -1,23 +1,68 @@
 <!doctype html>
-<html lang="en" class="motion-safe:scroll-smooth">
+<html lang="en" class="motion-safe:has-[:target]:scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Plan your studies in Germany with EuroStep Germany. Get guidance on public university applications, APS, scholarships and student visas."
-    />
-    <meta name="theme-color" content="#071d41" />
-    <title>
-      Study in Germany | Public University Admissions | EuroStep Germany
-    </title>
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Resolve the preference before CSS loads, including on pre-rendered pages.
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        let saved;
+        try {
+          saved = localStorage.getItem("eurostep-theme");
+        } catch {}
+        function apply(theme) {
+          saved = theme;
+          const dark =
+            theme === "dark" || (theme !== "light" && system.matches);
+          root.classList.toggle("dark", dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+          document.querySelector('meta[name="theme-color"]').content = dark
+            ? "#091424"
+            : "#ffffff";
+        }
+        apply(saved);
+        system.addEventListener("change", () => apply(saved));
+        window.addEventListener("storage", (event) => {
+          if (event.key === "eurostep-theme" || event.key === null)
+            apply(event.newValue);
+        });
+        window.addEventListener("eurostep:theme", (event) =>
+          apply(event.detail),
+        );
+        window.addEventListener("pageshow", () => {
+          try {
+            apply(localStorage.getItem("eurostep-theme"));
+          } catch {}
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="/media/logo.png" />
   </head>
   <body
-    class="overflow-x-hidden bg-[#fbfdff] has-[dialog[open]]:overflow-hidden font-sans text-slate-700 antialiased"
+    class="overflow-x-hidden bg-canvas font-sans text-body antialiased"
   >
     <div id="root"></div>
+    <div id="startup" aria-hidden="true" class="wrap space-y-7 py-6">
+      <div class="flex justify-between">
+        <div class="skeleton h-11 w-40 rounded-lg"></div>
+        <div class="skeleton h-11 w-24 rounded-full sm:w-48"></div>
+      </div>
+      <div class="grid items-center gap-10 py-14 md:grid-cols-2">
+        <div class="space-y-5">
+          <div class="skeleton h-4 w-1/3 rounded"></div>
+          <div class="skeleton h-14 rounded-lg"></div>
+          <div class="skeleton h-14 w-3/4 rounded-lg"></div>
+          <div class="skeleton h-5 w-5/6 rounded"></div>
+          <div class="skeleton h-12 w-44 rounded-full"></div>
+        </div>
+        <div class="skeleton aspect-[1.4] rounded-2xl"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

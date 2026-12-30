@@ -1,78 +1,41 @@
 import { useEffect, useRef } from "react";
+import {
+  Outlet,
+  ScrollRestoration,
+  useMatches,
+  useNavigationType,
+} from "react-router";
+import usePageMotion from "./usePageMotion";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Services from "./components/Services";
-import Pathways from "./components/Pathways";
-import Consultation from "./components/Consultation";
-import Results from "./components/Results";
-import Scholarships from "./components/Scholarships";
-import Stories from "./components/Stories";
-import Journey from "./components/Journey";
-import Resources from "./components/Resources";
-import FAQ from "./components/FAQ";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import Guide from "./components/Guide";
-import { guides } from "./guides";
+import PageHead from "./components/PageHead";
 
-export default function App({ slug = "", year }) {
-  const guide = guides.find((page) => page.slug === slug);
+export default function App({ year }) {
+  const { page, active } = useMatches().at(-1).handle;
+  const navigation = useNavigationType();
   const mainRef = useRef(null);
+  usePageMotion(mainRef, page.slug);
+
   useEffect(() => {
-    const items = mainRef.current.querySelectorAll(".reveal");
-    if (
-      !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            delete entry.target.dataset.pending;
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.1 },
-    );
-    for (const item of items) {
-      if (item.getBoundingClientRect().top >= window.innerHeight) {
-        item.dataset.pending = "";
-        observer.observe(item);
-      }
-    }
-    return () => {
-      observer.disconnect();
-      items.forEach((item) => delete item.dataset.pending);
-    };
-  }, []);
+    if (navigation === "PUSH") mainRef.current.focus({ preventScroll: true });
+  }, [page.slug, navigation]);
+
   return (
     <>
-      <Header />
-      <main id="main" ref={mainRef}>
-        {guide ? (
-          <Guide guide={guide} />
-        ) : (
-          <>
-            <Hero />
-            <About />
-            <Services />
-            <Pathways />
-            <Consultation />
-            <Results />
-            <Scholarships />
-            <Stories />
-            <Journey />
-            <Resources />
-            <FAQ />
-            <Contact />
-          </>
-        )}
+      <PageHead page={page} />
+      <div id="top" />
+      <Header active={active} />
+      <main
+        key={page.slug}
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className="outline-none"
+      >
+        <Outlet context={page} />
       </main>
-      <Footer year={year} isGuide={Boolean(guide)} />
+      <Footer year={year} />
+      <ScrollRestoration />
     </>
   );
 }
