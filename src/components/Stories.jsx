@@ -14,9 +14,9 @@ const control =
   "inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-action hover:text-action";
 
 function Story({ story }) {
-  const { name, admission, intro, experience, fictional } = story;
-  const Icon = fictional ? BookOpen : GraduationCap;
-  const Text = fictional ? "div" : "blockquote";
+  const { title, subtitle, intro, experience, scenario } = story;
+  const Icon = scenario ? BookOpen : GraduationCap;
+  const Text = scenario ? "div" : "blockquote";
 
   return (
     <article className="grid h-full overflow-hidden rounded-3xl border border-line bg-surface md:grid-cols-[.85fr_1.65fr]">
@@ -28,14 +28,14 @@ function Story({ story }) {
             strokeWidth={1.6}
           />
           <span className="text-xs font-bold uppercase tracking-[.15em]">
-            {fictional ? "Fictional example" : "Student testimonial"}
+            {scenario ? "What if?" : "Student testimonial"}
           </span>
         </div>
         <h2 className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-[42px]">
-          {name}
+          {title}
         </h2>
         <p className="mt-2 text-sm leading-6 text-blue-100 sm:text-base">
-          {admission}
+          {subtitle}
         </p>
       </div>
       <Text className="flex flex-col justify-center gap-5 p-6 sm:p-10 lg:p-14">
@@ -98,7 +98,7 @@ export default function Stories() {
       <div className="wrap">
         <div data-intro className="text-center">
           <p className="section-label justify-center">
-            Student experiences &amp; examples
+            Student experiences &amp; scenarios
           </p>
           <h1 id="stories-title" className="section-title text-balance">
             Student success stories
@@ -146,7 +146,7 @@ export default function Stories() {
                 const offset = ((index - active + total + half) % total) - half;
                 return (
                   <div
-                    key={story.name}
+                    key={story.title}
                     role="group"
                     aria-roledescription="slide"
                     aria-label={index + 1 + " of " + total}
@@ -213,8 +213,8 @@ export default function Stories() {
                 {stories.map((story, i) => (
                   <button
                     type="button"
-                    key={story.name}
-                    aria-label={"Show story " + (i + 1) + ", " + story.name}
+                    key={story.title}
+                    aria-label={"Show story " + (i + 1) + ", " + story.title}
                     aria-current={i === active ? "true" : undefined}
                     onClick={() => setActive(i)}
                     className="group grid h-11 w-9 place-items-center rounded-full"
@@ -246,10 +246,8 @@ export default function Stories() {
                 aria-live={playing && !reduced ? "off" : "polite"}
                 aria-atomic="true"
               >
-                {active + 1} of {total}. {stories[active].name}.{" "}
-                {stories[active].fictional
-                  ? "Fictional example"
-                  : "Student testimonial"}
+                {active + 1} of {total}. {stories[active].title}.{" "}
+                {stories[active].scenario ? "What if?" : "Student testimonial"}
               </span>
             </div>
           )}
